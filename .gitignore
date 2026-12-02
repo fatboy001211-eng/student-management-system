@@ -18,3 +18,8 @@ yarn-debug.log*
 # Operating system files
 .DS_Store
 Thumbs.db
+# Python virtual environment
+.venv/
+# Python cache filesbn       
+__pycache__/
+*.py[cod]

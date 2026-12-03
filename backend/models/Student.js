@@ -21,6 +21,12 @@ const StudentSchema = new mongoose.Schema(
             trim: true
         },
 
+        course: {
+            type: String,
+            required: [true, "Course is required"],
+            trim: true
+        },
+
         address: {
             type:String,
             required:[true, "Address is required"],
@@ -34,7 +40,7 @@ const StudentSchema = new mongoose.Schema(
         }
     },
     {
-        timestamp: true
+        timestamps: true
     }
 );
 

@@ -1,41 +1,49 @@
 require("dotenv").config();
 
 const express = require("express");
-const cors  = require("cors");
+const cors = require("cors");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const studentRoutes = require("./routes/studentRoutes");
 
-// Initailize Express
 const app = express();
 
-// Middleware
+const allowedOrigins = (
+    process.env.ALLOWED_ORIGINS || "http://localhost:5173"
+).split(",").map((origin) => origin.trim()).filter(Boolean);
+
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin(origin, callback) {
+        // Permit non-browser clients such as curl and hosting health checks.
+        if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+        return callback(new Error("Origin not allowed by CORS"));
+    },
+    credentials: true,
 }));
 
 app.use(express.json());
-
 app.use("/api/auth", authRoutes);
-
 app.use("/api/students", studentRoutes);
 
-// Test API
 app.get("/", (req, res) => {
-    res.status(200).json({
-        message: "Student Management Backend is Running"
-    });
-})
+    res.status(200).json({ message: "Student Management Backend is Running" });
+});
 
-// Start server
+app.get("/health", (req, res) => {
+    res.status(200).json({ status: "healthy" });
+});
+
 const startServer = async () => {
-    await connectDB();
-
-    const PORT = process.env.PORT || 5000;
-
-    app.listen(PORT, () => {
-        console.log("Backend running on port ${PORT}");
-    })
-}
+    try {
+        await connectDB();
+        const PORT = process.env.PORT || 5000;
+        app.listen(PORT, "0.0.0.0", () => {
+            console.log(`Backend running on port ${PORT}`);
+        });
+    } catch (error) {
+        console.error("Unable to start Express server:", error);
+        process.exit(1);
+    }
+};
 
 startServer();

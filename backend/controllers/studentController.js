@@ -40,7 +40,7 @@ const getStudents = async (req, res) => {
     try {
         const students = await Student.find({
             createdBy: req.userId
-        }).sort({createdBy: -1});
+        }).sort({ createdAt: -1 });
 
         return res.status(200).json({
             message: "students retrieved successfully",

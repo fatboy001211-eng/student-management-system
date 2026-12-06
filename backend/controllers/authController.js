@@ -82,6 +82,7 @@ const registerUser = async (req, res) => {
 
 const loginUser = async (req, res) => {
     try {
+        console.log("req.body", req.body);
         // 1. Get email and password from the request body
         const { email, password } = req.body;
 

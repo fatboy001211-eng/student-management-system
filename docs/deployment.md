@@ -27,7 +27,7 @@ from this Git repository and provide the secret environment values.
 
 Express: root `backend`, build `npm ci`, start `npm start`, health `/health`.
 FastAPI: root `python-backend`, build `pip install -r requirements.txt`,
-start `uvicorn main:app --host 0.0.0.0 --port $PORT`, health `/health`.
+start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, health `/health`.
 
 Set `JWT_SECRET` to exactly the same strong random value in both services.
 Set `ALLOWED_ORIGINS` in both services to a comma-separated list containing
@@ -55,7 +55,7 @@ in local values. Install Node dependencies with `npm ci` in `frontend` and
 `python-backend/requirements.txt`.
 
 - Express: `npm run dev` from `backend`.
-- FastAPI: `uvicorn main:app --reload --host 127.0.0.1 --port 8000` from
+- FastAPI: `uvicorn app.main:app --reload --host 127.0.0.1 --port 8000` from
   `python-backend`.
 - React: `npm run dev` from `frontend`.
 

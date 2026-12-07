@@ -4,9 +4,14 @@ const jwt = require("jsonwebtoken");
 
 //Generate JWT token
 const generateToken = (userId) => {
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+        throw new Error("JWT_SECRET is not configured");
+    }
+
     return jwt.sign(
-        { id: userId },
-        process.env.JWT_SECRET,
+        { id: String(userId) },
+        secret,
         { 
             expiresIn: "1d",
             algorithm: "HS256" 
@@ -82,7 +87,6 @@ const registerUser = async (req, res) => {
 
 const loginUser = async (req, res) => {
     try {
-        console.log("req.body", req.body);
         // 1. Get email and password from the request body
         const { email, password } = req.body;
 

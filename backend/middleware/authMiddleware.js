@@ -2,6 +2,11 @@
 const jwt = require("jsonwebtoken");
 
 const protect = (req, res, next) => {
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+        return res.status(500).json({ message: "JWT_SECRET is not configured" });
+    }
+
     let token;
 
     // 1. Check whether the Authorization header exists
@@ -22,12 +27,12 @@ const protect = (req, res, next) => {
 
     try {
         // 4. Verify the token
-        const decoded = jwt.verify(
-            token,
-            process.env.JWT_SECRET
-        );
+        const decoded = jwt.verify(token, secret, { algorithms: ["HS256"] });
 
         // 5. Store the user ID in the request
+        if (typeof decoded.id !== "string" || !decoded.id) {
+            return res.status(401).json({ message: "Not authorized. Invalid token." });
+        }
         req.userId = decoded.id;
 
         // 6. Allow the request to continue
